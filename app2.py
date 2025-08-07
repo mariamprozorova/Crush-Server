@@ -46,13 +46,13 @@ def add_book():
     return jsonify(new_book)
 
 
-@app.route("/books/<int:book_id>")
+@app.route("/book/<int:book_id>")
 def get_book(book_id):
     books = load_books()
     for book in books:
         if book["id"] == book_id:
             return jsonify(book)
-        return jsonify({"eroor": "წიგნი არ მოიძებნა"}), 404
+    return jsonify({"eroor": "წიგნი არ მოიძებნა"}), 404
 
 
 @app.route("/delete/<int:book_id>", methods=['DELETE'])
